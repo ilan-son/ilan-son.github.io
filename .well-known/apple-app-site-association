@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NUY6T3LJW8.com.ilan.bowlingscorer"],
+        "components": [
+          { "/": "/join", "comment": "League invite links open the app's Join screen" }
+        ]
+      }
+    ]
+  }
+}

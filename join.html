@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join a league · Bowling Scorer</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- An invite link (/join?code=ABC234). On an iPhone with the app, tapping the link opens the
+     app instead of this page. Everyone else lands here: the code, and how to get the app. -->
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>You're invited</h1>
+  </header>
+  <div class="rule"></div>
+
+  <div class="card">
+    <div class="muted">Your league's invite code</div>
+    <div class="code" id="code">······</div>
+  </div>
+
+  <h2>How to join</h2>
+  <ol>
+    <li id="get-app">Get Bowling Scorer on your iPhone. Ask the friend who invited you for the TestFlight link.</li>
+    <li>Open the app and sign in with your email.</li>
+    <li>Tap <strong>Join with a code</strong> and enter the code above. Or come back to this message and tap the
+      invite link again: with the app installed, it opens the app.</li>
+  </ol>
+  <p class="muted"><a href="privacy">Privacy policy</a></p>
+</main>
+<script>
+  // Fill in the link to get the app once it exists (a TestFlight public link, later the App Store).
+  var GET_APP = '';
+
+  var code = (new URLSearchParams(location.search).get('code') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  if (code) document.getElementById('code').textContent = code;
+  if (GET_APP) {
+    var step = document.getElementById('get-app');
+    step.textContent = 'Get Bowling Scorer on your iPhone: ';
+    var a = document.createElement('a');
+    a.href = GET_APP;
+    a.textContent = 'download it here';
+    step.appendChild(a);
+    step.appendChild(document.createTextNode('.'));
+  }
+</script>
+</body>
+</html>
